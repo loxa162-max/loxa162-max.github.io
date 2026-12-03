@@ -53,7 +53,13 @@
   document.querySelector('#catalog-title').textContent=state.view==='new'?'最新商品':state.view==='featured'?'阿諾精選':'全部選物';
   status.textContent=(state.view==='new'?'近 15 天上架 · ':'')+(matches.length?'共 '+matches.length+' 款 · 第 '+state.page+' / '+count+' 頁':'共 0 款');
   empty.hidden=matches.length>0;
-  empty.textContent=state.view==='new'?'近 15 天暫時沒有符合的新上架款式，可以到「阿諾精選」繼續看看。':'還沒有找到符合的款式，試試其他名稱或色系。';
+  empty.textContent=state.view==='new'?'近 15 天暫時沒有符合的新上架款式。':'還沒有找到符合的款式，試試其他名稱或色系。';
+  if (state.view === 'new' && matches.length === 0) {
+   const featuredLink = document.createElement('a');
+   featuredLink.href = 'collection.html?view=featured#gallery';
+   featuredLink.textContent = '看阿諾精選 →';
+   empty.append(' ', featuredLink);
+  }
   colorButtons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.colorFilter===state.color)));
   document.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.view===state.view)));
   pager.replaceChildren();
