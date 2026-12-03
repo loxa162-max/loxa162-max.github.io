@@ -78,7 +78,9 @@
     const productName = inDialog
       ? document.querySelector('#product-dialog-title')?.textContent.trim()
       : product?.dataset.name;
+    const guideStep = link.dataset.guideStep;
     const data = {
+      ...(guideStep ? { guide_step: guideStep } : {}),
       section: link.closest('section[id]')?.id || (inDialog ? 'product-dialog' : 'navigation'),
       ...(productName ? { product_name: productName.slice(0, 100) } : {}),
       ...(product?.dataset.product ? { product_id: product.dataset.product } : {})
@@ -89,6 +91,7 @@
     }
     let url;
     try { url = new URL(link.href); } catch { return; }
+    if (guideStep && url.origin === location.origin) track('shopping_guide_click', data);
     if (url.hostname === 'myship.7-11.com.tw') track('shop_click', data);
     else if (['line.me', 'lin.ee'].includes(url.hostname)) track('line_click', data);
     else if (['www.instagram.com', 'instagram.com'].includes(url.hostname)) track('instagram_click', data);
